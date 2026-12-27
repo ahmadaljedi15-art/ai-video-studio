@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Video Studio — Professional AI-Powered Video Editing Platform</title>
+  <link rel="stylesheet" href="css/studio.css" />
+</head>
+<body>
+  <input type="file" id="globalFileInput" multiple accept="video/*,audio/*,image/*" hidden />
+
+  <div class="app-shell">
+    <!-- Topbar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">AV</div>
+        <div>AI Video Studio</div>
+      </div>
+      <div class="topbar-center">
+        <input id="projectTitleInput" class="project-title-input" type="text" placeholder="Project name..." />
+      </div>
+      <div class="topbar-actions">
+        <span id="saveIndicator" class="status-pill">Autosaved</span>
+        <span id="backendPill" class="status-pill warn">Browser Local Mode</span>
+        <button id="btnUndo" class="btn btn-sm" title="Undo (Ctrl+Z)">↶ Undo</button>
+        <button id="btnRedo" class="btn btn-sm" title="Redo (Ctrl+Shift+Z)">↷ Redo</button>
+        <button id="btnImportTop" class="btn btn-primary btn-sm">+ Import Media</button>
+      </div>
+    </header>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <button class="nav-item active" data-page="dashboard">📊 Dashboard</button>
+      <button class="nav-item" data-page="media">🗂 Projects &amp; Media</button>
+      <button class="nav-item" data-page="auto">✨ AI Auto Edit</button>
+      <button class="nav-item" data-page="editor">🎞 Pro Video Editor</button>
+      <div class="nav-sep"></div>
+      <button class="nav-item" data-page="captions">💬 Captions &amp; Titles</button>
+      <button class="nav-item" data-page="audio">🎧 Audio Studio</button>
+      <button class="nav-item" data-page="effects">🎨 Effects &amp; Color</button>
+      <div class="nav-sep"></div>
+      <button class="nav-item" data-page="export">🚀 Export Center</button>
+      <button class="nav-item" data-page="settings">⚙ Settings &amp; AI</button>
+      <div class="sidebar-foot">Unified Schema v1.0.0<br/>Auto + Manual + Assistant</div>
+    </aside>
+
+    <!-- Main Area -->
+    <main class="main-area">
+      <!-- 1. Dashboard -->
+      <section id="page-dashboard" class="page active">
+        <div class="page-header">
+          <div>
+            <div class="page-title">AI Video Studio Workspace</div>
+            <div class="page-sub">One unified timeline engine powering AI Auto Edit, Manual Editing, and the AI Editing Assistant.</div>
+          </div>
+          <button id="btnNewProject" class="btn btn-primary">+ New Project</button>
+        </div>
+        <div class="grid-4" style="margin-bottom:16px">
+          <div class="card"><div class="stat-lbl">Media Assets</div><div id="statAssets" class="stat-val">0</div></div>
+          <div class="card"><div class="stat-lbl">Timeline Clips</div><div id="statClips" class="stat-val">0</div></div>
+          <div class="card"><div class="stat-lbl">Timeline Duration</div><div id="statDuration" class="stat-val">00:05.00</div></div>
+          <div class="card"><div class="stat-lbl">AI Decisions</div><div id="statDecisions" class="stat-val">0</div></div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Quick Start</h3>
+            <div class="field"><label>Project Category</label><select id="dashCategory"></select></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+              <button class="btn btn-primary" onclick="document.querySelector('[data-page=media]').click()">1. Import Footage</button>
+              <button class="btn btn-accent" onclick="document.querySelector('[data-page=auto]').click()">2. AI Auto Edit</button>
+              <button class="btn" onclick="document.querySelector('[data-page=editor]').click()">3. Open Pro Editor</button>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Recent AI Editing Decisions</h3>
+            <div id="dashDecisions"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Projects & Media -->
+      <section id="page-media" class="page">
+        <div class="page-header">
+          <div>
+            <div class="page-title">Projects &amp; Media Library</div>
+            <div class="page-sub">Non-destructive import — original files are never modified.</div>
+          </div>
+          <button id="btnDropImport" class="btn btn-primary">+ Upload Video / Audio / Image</button>
+        </div>
+        <div id="mediaDropzone" class="dropzone">
+          Drop MP4, MOV, WebM, MP3, WAV, PNG, or JPG files here to import into this project.
+        </div>
+        <div id="mediaLibraryGrid" class="media-grid"></div>
+      </section>
+
+      <!-- 3. AI Auto Edit -->
+      <section id="page-auto" class="page">
+        <div class="page-header">
+          <div>
+            <div class="page-title">Mode A — AI Auto Edit</div>
+            <div class="page-sub">Adaptive AI Creative Director builds a validated EditingPlan tailored to your video category and footage.</div>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Creative Director Settings</h3>
+            <div class="field"><label>Video Category (19 supported)</label><select id="autoCategory"></select></div>
+            <div class="field"><label>Editing Objective</label><select id="autoObjective"></select></div>
+            <div class="field"><label>Pacing</label>
+              <select id="autoPacing"><option value="slow">Slow / Atmospheric</option><option value="balanced" selected>Balanced</option><option value="fast">Fast / Dynamic</option></select>
+            </div>
+            <div class="field"><label>Background Music Level</label>
+              <select id="autoMusic"><option value="none">None</option><option value="subtle" selected>Subtle (18% + Ducking)</option><option value="cinematic">Cinematic (26%)</option><option value="energetic">Energetic (32%)</option></select>
+            </div>
+            <label class="check-row"><input type="checkbox" id="autoRemoveSilence" checked /> Smart silence &amp; pause removal</label>
+            <label class="check-row"><input type="checkbox" id="autoBroll" checked /> Insert uploaded B-Roll overlays</label>
+            <label class="check-row"><input type="checkbox" id="autoCaptions" checked /> Generate editable caption cue</label>
+            <div style="display:flex;gap:8px;margin-top:12px">
+              <button id="btnGeneratePlan" class="btn btn-primary" style="flex:1;justify-content:center">Generate AI Editing Plan</button>
+              <button id="btnApplyPlan" class="btn btn-accent" style="flex:1;justify-content:center">Apply to Timeline →</button>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Structured EditingPlan Preview (JSON)</h3>
+            <pre id="autoPlanOut" style="background:var(--bg-0);border:1px solid var(--border);border-radius:8px;padding:12px;max-height:390px;overflow:auto;font-family:var(--mono);font-size:11px;color:#c7d2fe;white-space:pre-wrap"></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Professional Video Editor -->
+      <section id="page-editor" class="page page-editor">
+        <div class="editor-top">
+          <!-- Left: Media Bin -->
+          <div class="panel panel-left">
+            <div class="panel-head">
+              <span>Media Bin</span>
+              <button id="btnEditorImport" class="btn btn-sm">+ Import</button>
+            </div>
+            <div class="panel-body">
+              <div id="editorMediaList" style="display:flex;flex-direction:column;gap:8px"></div>
+            </div>
+          </div>
+
+          <!-- Center: Real-time Preview -->
+          <div class="preview-stage">
+            <div class="preview-viewport">
+              <div id="previewFrame" class="preview-frame" style="aspect-ratio:16/9;width:100%">
+                <video id="previewVideo" playsinline style="display:none"></video>
+                <img id="previewImg" style="display:none" alt="Preview" />
+                <div id="previewEmpty" class="preview-empty">Import media to begin editing</div>
+                <div id="previewCaption" class="preview-caption" style="display:none"></div>
+              </div>
+            </div>
+            <div class="transport">
+              <div class="timecode" id="timecodeDisplay">00:00.00 / 00:05.00</div>
+              <div style="display:flex;gap:6px">
+                <button id="btnStepBack" class="btn btn-sm">⏮ -0.1s</button>
+                <button id="btnPlayToggle" class="btn btn-primary btn-sm">▶ Play</button>
+                <button id="btnStepFwd" class="btn btn-sm">+0.1s ⏭</button>
+              </div>
+              <div style="font-size:11px;color:var(--text-2)">Space = Play/Pause</div>
+            </div>
+          </div>
+
+          <!-- Right: Inspector & AI Assistant -->
+          <div class="panel panel-right">
+            <div class="tabs">
+              <button class="tab-btn active" data-rtab="inspector">Inspector</button>
+              <button class="tab-btn" data-rtab="assistant">AI Assistant</button>
+            </div>
+            <div class="panel-body" id="rightPanelBody"></div>
+          </div>
+        </div>
+
+        <!-- Bottom: Multi-track Timeline -->
+        <div class="timeline-wrap">
+          <div class="timeline-toolbar">
+            <div class="tl-tools-group">
+              <button id="btnSplit" class="btn btn-sm">✂ Split at Playhead</button>
+              <button id="btnRippleDel" class="btn btn-sm btn-danger">⌫ Ripple Delete</button>
+            </div>
+            <div class="tl-tools-group">
+              <span style="font-size:11px;color:var(--text-2)">Zoom</span>
+              <input id="tlZoom" type="range" min="20" max="140" value="56" style="width:120px" />
+            </div>
+          </div>
+          <div class="timeline-body">
+            <div class="track-headers" id="trackHeaders"></div>
+            <div class="timeline-scroll">
+              <div class="timeline-canvas" id="timelineCanvas"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Captions & Titles -->
+      <section id="page-captions" class="page">
+        <div class="page-header">
+          <div>
+            <div class="page-title">Captions &amp; Titles</div>
+            <div class="page-sub">Editable non-destructive captions with Arabic RTL support and SRT / WebVTT export.</div>
+          </div>
+          <div style="display:flex;gap:8px">
+            <button id="btnAddCaption" class="btn btn-primary">+ Add Caption Cue</button>
+            <button id="btnExportSrt" class="btn">Export SRT</button>
+            <button id="btnExportVtt" class="btn">Export VTT</button>
+          </div>
+        </div>
+        <div class="card">
+          <table>
+            <thead><tr><th>Start</th><th>Duration</th><th>Text</th><th>Action</th></tr></thead>
+            <tbody id="captionsTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 6. Audio Studio -->
+      <section id="page-audio" class="page">
+        <div class="page-header">
+          <div>
+            <div class="page-title">Audio Studio</div>
+            <div class="page-sub">Master mix balance, dialogue-priority music ducking, and loudness normalization.</div>
+          </div>
+        </div>
+        <div class="card" style="max-width:520px">
+          <div class="field"><label>Master Volume (0–1.5)</label><input id="audioMasterVol" type="number" step="0.05" min="0" max="1.5" value="1" /></div>
+          <label class="check-row"><input id="audioDuckEnabled" type="checkbox" checked /> Enable automatic music ducking during speech</label>
+          <div class="field"><label>Ducking Depth (dB)</label><input id="audioDuckDb" type="number" step="1" min="-30" max="0" value="-12" /></div>
+          <div class="field"><label>Target Normalization (LUFS)</label><input id="audioLufs" type="number" step="1" min="-24" max="-10" value="-16" /></div>
+          <button id="btnSaveAudio" class="btn btn-primary">Save Audio Mix</button>
+        </div>
+      </section>
+
+      <!-- 7. Effects & Color -->
+      <section id="page-effects" class="page">
+        <div class="page-header">
+          <div>
+            <div class="page-title">Effects &amp; Color Grading</div>
+            <div class="page-sub">Non-destructive clip-level color controls live inside the Pro Video Editor Inspector and export directly to FFmpeg.</div>
+          </div>
+          <button class="btn btn-primary" onclick="document.querySelector('[data-page=editor]').click()">Open Editor Inspector →</button>
+        </div>
+        <div class="grid-3">
+          <div class="card"><h3>Supported Color Controls</h3><p style="color:var(--text-1);line-height:1.6">Exposure, Brightness, Contrast, Saturation, Temperature, Tint, Highlights, Shadows (non-destructive).</p></div>
+          <div class="card"><h3>Transitions</h3><p style="color:var(--text-1);line-height:1.6">Hard Cut, Cross Dissolve, Fade to Black — applied per clip and editable at any time.</p></div>
+          <div class="card"><h3>LUT &amp; Advanced FX</h3><p style="color:var(--text-1);line-height:1.6">Schema includes <code>lutName</code> &amp; extensible <code>effects[]</code> stack for future WebGL / FFmpeg shader passes.</p></div>
+        </div>
+      </section>
+
+      <!-- 8. Export Center -->
+      <section id="page-export" class="page">
+        <div class="page-header">
+          <div>
+            <div class="page-title">Export Center</div>
+            <div class="page-sub">Export the unified Project JSON anywhere, or render real H.264/AAC MP4 via the FastAPI FFmpeg backend.</div>
+          </div>
+        </div>
+        <div class="card" style="max-width:560px">
+          <div class="grid-3">
+            <div class="field"><label>Resolution</label><select id="expRes"><option>720p</option><option selected>1080p</option><option>1440p</option><option>4k</option></select></div>
+            <div class="field"><label>Aspect Ratio</label><select id="expAspect"><option>16:9</option><option>9:16</option><option>1:1</option><option>4:5</option></select></div>
+            <div class="field"><label>FPS</label><select id="expFps"><option>24</option><option>25</option><option selected>30</option><option>50</option><option>60</option></select></div>
+          </div>
+          <div style="font-size:12px;color:var(--text-1);margin-bottom:14px">Estimated MP4 size: <strong id="expEstSize">—</strong></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button id="btnRenderMp4" class="btn btn-accent">Render MP4 (FFmpeg Backend)</button>
+            <button id="btnExportJson" class="btn">Export Project JSON</button>
+          </div>
+          <div id="exportLog" style="margin-top:14px;padding:10px;border-radius:8px;background:var(--bg-0);border:1px solid var(--border);font-size:12px;color:var(--text-1)">Ready to export.</div>
+        </div>
+      </section>
+
+      <!-- 9. Settings & AI Providers -->
+      <section id="page-settings" class="page">
+        <div class="page-header">
+          <div>
+            <div class="page-title">Settings &amp; AI Providers</div>
+            <div class="page-sub">Free-first &amp; open-source-first architecture. Paid external LLM APIs are strictly optional and never stored in frontend code.</div>
+          </div>
+        </div>
+        <div class="card" style="max-width:600px">
+          <h3>Hybrid Processing Backend (Optional)</h3>
+          <div class="field"><label>FastAPI Backend URL</label><input id="backendUrlInput" type="url" placeholder="http://127.0.0.1:8000" /></div>
+          <button id="btnCheckBackend" class="btn btn-primary">Test Connection</button>
+          <div id="backendStatusBox" style="margin-top:12px;font-size:12px;color:var(--text-1);line-height:1.5"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="js/01-schema.js"></script>
+  <script src="js/02-store.js"></script>
+  <script src="js/03-timeline-engine.js"></script>
+  <script src="js/04-director.js"></script>
+  <script src="js/05-media-engine.js"></script>
+  <script src="js/06-api-client.js"></script>
+  <script src="js/07-app.js"></script>
+</body>
+</html>
