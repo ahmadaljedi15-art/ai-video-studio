@@ -1,6 +1,6 @@
-/* Reactive store with IndexedDB persistence, Autosave, and Undo/Redo history stack */
+/* Reactive Store with IndexedDB persistence, Autosave, Undo/Redo, and orphan cleanup */
 window.AIVS_STORE = (function () {
-  const DB_NAME = "ai_video_studio_db";
+  const DB_NAME = "ai_video_studio_v2_db";
   const STORE_NAME = "projects";
   const MAX_HISTORY = 40;
 
@@ -10,16 +10,11 @@ window.AIVS_STORE = (function () {
   let listeners = [];
   let autosaveTimer = null;
   let saveState = "saved";
-
-  // Transient runtime object URLs (not serialized into JSON)
   const runtimeUrls = new Map();
 
   function openDb() {
-    return new Promise((resolve, reject) => {
-      if (!window.indexedDB) {
-        resolve(null);
-        return;
-      }
+    return new Promise((resolve) => {
+      if (!window.indexedDB) return resolve(null);
       const req = indexedDB.open(DB_NAME, 1);
       req.onupgradeneeded = (e) => {
         const db = e.target.result;
@@ -28,15 +23,15 @@ window.AIVS_STORE = (function () {
         }
       };
       req.onsuccess = () => resolve(req.result);
-      req.onerror = () => reject(req.error);
+      req.onerror = () => resolve(null);
     });
   }
 
-  async function saveToIndexedDb(project) {
+  async function saveDb(project) {
     try {
       const db = await openDb();
       if (!db) {
-        localStorage.setItem("aivs_current_project", JSON.stringify(project));
+        localStorage.setItem("aivs_v2_project", JSON.stringify(project));
         return;
       }
       await new Promise((resolve, reject) => {
@@ -45,17 +40,16 @@ window.AIVS_STORE = (function () {
         tx.oncomplete = resolve;
         tx.onerror = () => reject(tx.error);
       });
-    } catch (err) {
-      console.warn("IndexedDB save fallback:", err);
-      localStorage.setItem("aivs_current_project", JSON.stringify(project));
+    } catch {
+      localStorage.setItem("aivs_v2_project", JSON.stringify(project));
     }
   }
 
-  async function loadAllProjects() {
+  async function loadAll() {
     try {
       const db = await openDb();
       if (!db) {
-        const raw = localStorage.getItem("aivs_current_project");
+        const raw = localStorage.getItem("aivs_v2_project");
         return raw ? [JSON.parse(raw)] : [];
       }
       return await new Promise((resolve) => {
@@ -69,25 +63,32 @@ window.AIVS_STORE = (function () {
     }
   }
 
-  function clone(obj) {
-    return JSON.parse(JSON.stringify(obj));
+  function sanitizeOrphanClips(project) {
+    const validIds = new Set((project.assets || []).map((a) => a.id));
+    (project.tracks || []).forEach((t) => {
+      if (t.type === "video" || t.type === "overlay" || t.type === "audio") {
+        t.clips = (t.clips || []).filter((c) => !c.assetId || validIds.has(c.assetId));
+      }
+    });
   }
+
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
 
   function notify() {
     listeners.forEach((fn) => fn(currentProject, { saveState, canUndo: undoStack.length > 0, canRedo: redoStack.length > 0 }));
   }
 
-  function scheduleAutosave() {
-    saveState = "saving...";
+  function scheduleSave() {
+    saveState = "saving";
     notify();
     clearTimeout(autosaveTimer);
     autosaveTimer = setTimeout(async () => {
       if (!currentProject) return;
       currentProject.updatedAt = new Date().toISOString();
-      await saveToIndexedDb(currentProject);
+      await saveDb(currentProject);
       saveState = "saved";
       notify();
-    }, 350);
+    }, 300);
   }
 
   return {
@@ -95,60 +96,50 @@ window.AIVS_STORE = (function () {
       listeners.push(fn);
       return () => { listeners = listeners.filter((x) => x !== fn); };
     },
-    get() {
-      return currentProject;
-    },
+    get: () => currentProject,
     setProject(project, resetHistory = true) {
+      sanitizeOrphanClips(project);
       currentProject = project;
-      if (resetHistory) {
-        undoStack = [];
-        redoStack = [];
-      }
-      scheduleAutosave();
+      if (resetHistory) { undoStack = []; redoStack = []; }
+      scheduleSave();
     },
-    commit(mutatorFn) {
+    commit(fn) {
       if (!currentProject) return;
       undoStack.push(clone(currentProject));
       if (undoStack.length > MAX_HISTORY) undoStack.shift();
       redoStack = [];
-      mutatorFn(currentProject);
+      fn(currentProject);
+      sanitizeOrphanClips(currentProject);
       currentProject.historyCount = undoStack.length;
-      scheduleAutosave();
+      scheduleSave();
     },
     undo() {
       if (!undoStack.length) return false;
       redoStack.push(clone(currentProject));
       currentProject = undoStack.pop();
-      scheduleAutosave();
+      scheduleSave();
       return true;
     },
     redo() {
       if (!redoStack.length) return false;
       undoStack.push(clone(currentProject));
       currentProject = redoStack.pop();
-      scheduleAutosave();
+      scheduleSave();
       return true;
     },
-    setRuntimeUrl(assetId, url) {
-      runtimeUrls.set(assetId, url);
-    },
-    getRuntimeUrl(assetId) {
-      return runtimeUrls.get(assetId) || null;
-    },
-    loadAllProjects,
+    setRuntimeUrl(id, url) { runtimeUrls.set(id, url); },
+    getRuntimeUrl(id) { return runtimeUrls.get(id) || null; },
     async init() {
-      const existing = await loadAllProjects();
-      if (existing.length > 0) {
-        currentProject = existing[0];
-        // Mark local browser-only assets without objectURL as needing relink on fresh reload
+      const list = await loadAll();
+      if (list.length > 0) {
+        currentProject = list[0];
+        sanitizeOrphanClips(currentProject);
         (currentProject.assets || []).forEach((a) => {
-          if (!a.streamUrl && !runtimeUrls.has(a.id)) {
-            a.missing = true;
-          }
+          if (!a.streamUrl && !runtimeUrls.has(a.id)) a.missing = true;
         });
       } else {
-        currentProject = window.AIVS_SCHEMA.createProject("My First AI Edit");
-        await saveToIndexedDb(currentProject);
+        currentProject = window.AIVS_SCHEMA.createProject("مشروعي الأول");
+        await saveDb(currentProject);
       }
       notify();
       return currentProject;

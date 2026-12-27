@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI Video Studio — Professional AI-Powered Video Editing Platform</title>
-  <link rel="stylesheet" href="css/studio.css" />
+  <title>AI Video Studio — استوديو المونتاج الذكي</title>
+  <link rel="stylesheet" href="css/studio.css?v=2" />
 </head>
 <body>
   <input type="file" id="globalFileInput" multiple accept="video/*,audio/*,image/*" hidden />
@@ -13,83 +13,143 @@
     <!-- Topbar -->
     <header class="topbar">
       <div class="brand">
-        <div class="brand-badge">AV</div>
-        <div>AI Video Studio</div>
+        <div class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M4 6h16M4 12h10M4 18h16M19 10l3 2-3 2V10z"/></svg>
+        </div>
+        <div>
+          <span>AI Video Studio</span>
+          <span class="brand-sub">استوديو المونتاج الذكي v2</span>
+        </div>
       </div>
+
       <div class="topbar-center">
-        <input id="projectTitleInput" class="project-title-input" type="text" placeholder="Project name..." />
+        <input id="projectTitleInput" class="project-title-input" type="text" placeholder="اسم المشروع..." />
       </div>
+
       <div class="topbar-actions">
-        <span id="saveIndicator" class="status-pill">Autosaved</span>
-        <span id="backendPill" class="status-pill warn">Browser Local Mode</span>
-        <button id="btnUndo" class="btn btn-sm" title="Undo (Ctrl+Z)">↶ Undo</button>
-        <button id="btnRedo" class="btn btn-sm" title="Redo (Ctrl+Shift+Z)">↷ Redo</button>
-        <button id="btnImportTop" class="btn btn-primary btn-sm">+ Import Media</button>
+        <span id="saveIndicator" class="pill">محفوظ تلقائيًا</span>
+        <span id="backendPill" class="pill local">وضع المتصفح المحلي</span>
+        <button id="btnUndo" class="btn btn-sm btn-ghost" title="تراجع">تراجع</button>
+        <button id="btnRedo" class="btn btn-sm btn-ghost" title="إعادة">إعادة</button>
+        <button id="btnImportTop" class="btn btn-primary btn-sm">+ استيراد وسائط</button>
       </div>
     </header>
 
     <!-- Sidebar -->
     <aside class="sidebar">
-      <button class="nav-item active" data-page="dashboard">📊 Dashboard</button>
-      <button class="nav-item" data-page="media">🗂 Projects &amp; Media</button>
-      <button class="nav-item" data-page="auto">✨ AI Auto Edit</button>
-      <button class="nav-item" data-page="editor">🎞 Pro Video Editor</button>
-      <div class="nav-sep"></div>
-      <button class="nav-item" data-page="captions">💬 Captions &amp; Titles</button>
-      <button class="nav-item" data-page="audio">🎧 Audio Studio</button>
-      <button class="nav-item" data-page="effects">🎨 Effects &amp; Color</button>
-      <div class="nav-sep"></div>
-      <button class="nav-item" data-page="export">🚀 Export Center</button>
-      <button class="nav-item" data-page="settings">⚙ Settings &amp; AI</button>
-      <div class="sidebar-foot">Unified Schema v1.0.0<br/>Auto + Manual + Assistant</div>
+      <div class="nav-group-label">العمل الأساسي</div>
+      <button class="nav-item active" data-page="dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        <span>الرئيسية ومسار العمل</span>
+      </button>
+      <button class="nav-item" data-page="media">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/></svg>
+        <span>المكتبة والوسائط</span>
+      </button>
+      <button class="nav-item" data-page="auto">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z"/></svg>
+        <span>المونتاج الذكي التلقائي</span>
+      </button>
+      <button class="nav-item" data-page="editor">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M3 20h18M8 20v-4M16 20v-4"/></svg>
+        <span>المحرر متعدد المسارات</span>
+      </button>
+
+      <div class="nav-group-label">المؤثرات والإنهاء</div>
+      <button class="nav-item" data-page="effects">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16"/></svg>
+        <span>الألوان والمؤثرات الصوتية</span>
+      </button>
+      <button class="nav-item" data-page="captions">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 12h10M7 16h6"/></svg>
+        <span>الترجمة والعناوين</span>
+      </button>
+      <button class="nav-item" data-page="export">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m0 0l4-4m-4 4l-4-4M4 19h16"/></svg>
+        <span>مركز التصدير</span>
+      </button>
+      <button class="nav-item" data-page="settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09a1.65 1.65 0 00-1-1.51 1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09a1.65 1.65 0 001.51-1 1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33h.01a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82v.01a1.65 1.65 0 001.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+        <span>الإعدادات والخادم</span>
+      </button>
+
+      <div class="sidebar-foot">
+        كل الأوضاع الثلاثة تعمل على تايملاين واحد:<br/>
+        مونتاج تلقائي • تعديل يدوي • مساعد ذكي
+      </div>
     </aside>
 
-    <!-- Main Area -->
+    <!-- Main Content -->
     <main class="main-area">
       <!-- 1. Dashboard -->
       <section id="page-dashboard" class="page active">
         <div class="page-header">
           <div>
-            <div class="page-title">AI Video Studio Workspace</div>
-            <div class="page-sub">One unified timeline engine powering AI Auto Edit, Manual Editing, and the AI Editing Assistant.</div>
+            <div class="page-title">كيف تعمل الأداة؟ (3 خطوات واضحة)</div>
+            <div class="page-sub">استوديو مونتاج متكامل: ارفع الفيديو، دع المخرج الذكي يجهّز القص والألوان والمؤثرات الصوتية، ثم عدّل يدويًا أو صدّر مباشرة.</div>
           </div>
-          <button id="btnNewProject" class="btn btn-primary">+ New Project</button>
+          <button id="btnNewProject" class="btn">+ مشروع جديد نظيف</button>
         </div>
-        <div class="grid-4" style="margin-bottom:16px">
-          <div class="card"><div class="stat-lbl">Media Assets</div><div id="statAssets" class="stat-val">0</div></div>
-          <div class="card"><div class="stat-lbl">Timeline Clips</div><div id="statClips" class="stat-val">0</div></div>
-          <div class="card"><div class="stat-lbl">Timeline Duration</div><div id="statDuration" class="stat-val">00:05.00</div></div>
-          <div class="card"><div class="stat-lbl">AI Decisions</div><div id="statDecisions" class="stat-val">0</div></div>
+
+        <div class="grid-3" style="margin-bottom:16px">
+          <div class="step-card" id="step1Card">
+            <div class="step-head"><div class="step-num">1</div><span class="step-badge" id="step1Badge">الخطوة الحالية</span></div>
+            <div class="step-title">ارفع الفيديو والوسائط</div>
+            <div class="step-desc">استورد فيديو أو أكثر مع صور B-Roll أو موسيقى خلفية. يتم فحص المدة والصمت تلقائيًا دون تعديل ملفاتك الأصلية.</div>
+            <button class="btn btn-primary" onclick="document.querySelector('[data-page=media]').click()">افتح المكتبة</button>
+          </div>
+          <div class="step-card" id="step2Card">
+            <div class="step-head"><div class="step-num">2</div><span class="step-badge" id="step2Badge">التالي</span></div>
+            <div class="step-title">طبّق المونتاج الذكي</div>
+            <div class="step-desc">يختار المخرج الذكي درجة الألوان، يحذف فترات الصمت، يضيف أشرطة سينمائية، ويوزّع مؤثرات صوتية تلقائيًا على التايملاين.</div>
+            <button class="btn" onclick="document.querySelector('[data-page=auto]').click()">إعداد المونتاج الذكي</button>
+          </div>
+          <div class="step-card" id="step3Card">
+            <div class="step-head"><div class="step-num">3</div><span class="step-badge" id="step3Badge">الخطوة الأخيرة</span></div>
+            <div class="step-title">راجع، حسّن، وصدّر</div>
+            <div class="step-desc">عدّل أي لقطة على التايملاين، استمع للمؤثرات الصوتية، قارن قبل/بعد، ثم صدّر فيديو WebM أو SRT أو MP4 (مع الخادم المحلي).</div>
+            <button class="btn" onclick="document.querySelector('[data-page=editor]').click()">افتح المحرر</button>
+          </div>
         </div>
+
+        <div class="grid-3" style="margin-bottom:16px">
+          <div class="card"><div class="stat-row"><span class="stat-lbl">ملفات الوسائط</span><span id="statAssets" class="stat-val">0</span></div></div>
+          <div class="card"><div class="stat-row"><span class="stat-lbl">المقاطع على التايملاين</span><span id="statClips" class="stat-val">0</span></div></div>
+          <div class="card"><div class="stat-row"><span class="stat-lbl">إجمالي المدة</span><span id="statDuration" class="stat-val">00:00.00</span></div></div>
+        </div>
+
         <div class="grid-2">
           <div class="card">
-            <h3>Quick Start</h3>
-            <div class="field"><label>Project Category</label><select id="dashCategory"></select></div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
-              <button class="btn btn-primary" onclick="document.querySelector('[data-page=media]').click()">1. Import Footage</button>
-              <button class="btn btn-accent" onclick="document.querySelector('[data-page=auto]').click()">2. AI Auto Edit</button>
-              <button class="btn" onclick="document.querySelector('[data-page=editor]').click()">3. Open Pro Editor</button>
-            </div>
+            <h3>ماذا تقدم هذه الأداة فعليًا؟ (بشفافية)</h3>
+            <table class="cap-table">
+              <thead><tr><th>الميزة</th><th>الحالة</th></tr></thead>
+              <tbody>
+                <tr><td>تايملاين متعدد المسارات + قص + دمج فراغ + تراجع/إعادة</td><td><span class="tag-ok">تعمل الآن بالمتصفح</span></td></tr>
+                <tr><td>فلاتر ألوان سينمائية + مقارنة قبل/بعد + أشرطة Letterbox</td><td><span class="tag-ok">تعمل الآن بالمتصفح</span></td></tr>
+                <tr><td>مؤثرات صوتية مدمجة (Whoosh / Pop / Rise / Hit / Click)</td><td><span class="tag-ok">تعمل الآن بالمتصفح</span></td></tr>
+                <tr><td>كشف وحذف الصمت + إدراج B-Roll + تصدير WebM وSRT/VTT</td><td><span class="tag-ok">تعمل الآن بالمتصفح</span></td></tr>
+                <tr><td>تصدير MP4 احترافي بـ FFmpeg + كشف مشاهد OpenCV</td><td><span class="tag-opt">مع الخادم المحلي</span></td></tr>
+                <tr><td>التفريغ الصوتي التلقائي (Whisper) + فصل الصوت</td><td><span class="tag-opt">إضافة اختيارية لاحقًا</span></td></tr>
+              </tbody>
+            </table>
           </div>
           <div class="card">
-            <h3>Recent AI Editing Decisions</h3>
+            <h3>آخر قرارات المخرج الذكي</h3>
             <div id="dashDecisions"></div>
           </div>
         </div>
       </section>
 
-      <!-- 2. Projects & Media -->
+      <!-- 2. Media Library -->
       <section id="page-media" class="page">
         <div class="page-header">
           <div>
-            <div class="page-title">Projects &amp; Media Library</div>
-            <div class="page-sub">Non-destructive import — original files are never modified.</div>
+            <div class="page-title">المكتبة والوسائط</div>
+            <div class="page-sub">استيراد غير تدميري — لا تتغير ملفاتك الأصلية. عند حذف ملف تُحذف مقاطعه تلقائيًا لتبقى الأرقام دقيقة.</div>
           </div>
-          <button id="btnDropImport" class="btn btn-primary">+ Upload Video / Audio / Image</button>
+          <button id="btnDropImport" class="btn btn-primary">+ رفع فيديو / صورة / صوت</button>
         </div>
-        <div id="mediaDropzone" class="dropzone">
-          Drop MP4, MOV, WebM, MP3, WAV, PNG, or JPG files here to import into this project.
-        </div>
+        <div id="mediaDropzone" class="dropzone">اسحب وأفلت ملفات MP4, MOV, WebM, MP3, WAV, PNG, JPG هنا</div>
         <div id="mediaLibraryGrid" class="media-grid"></div>
       </section>
 
@@ -97,192 +157,177 @@
       <section id="page-auto" class="page">
         <div class="page-header">
           <div>
-            <div class="page-title">Mode A — AI Auto Edit</div>
-            <div class="page-sub">Adaptive AI Creative Director builds a validated EditingPlan tailored to your video category and footage.</div>
+            <div class="page-title">المونتاج الذكي التلقائي</div>
+            <div class="page-sub">يولّد خطة مونتاج كاملة تناسب نوع الفيديو ثم يطبقها على التايملاين لتراجعها أو تعدّلها بحرية.</div>
           </div>
         </div>
         <div class="grid-2">
           <div class="card">
-            <h3>Creative Director Settings</h3>
-            <div class="field"><label>Video Category (19 supported)</label><select id="autoCategory"></select></div>
-            <div class="field"><label>Editing Objective</label><select id="autoObjective"></select></div>
-            <div class="field"><label>Pacing</label>
-              <select id="autoPacing"><option value="slow">Slow / Atmospheric</option><option value="balanced" selected>Balanced</option><option value="fast">Fast / Dynamic</option></select>
+            <h3>توجيهات المخرج الذكي</h3>
+            <div class="field"><label>نوع الفيديو (19 فئة)</label><select id="autoCategory"></select></div>
+            <div class="field"><label>هدف المونتاج</label><select id="autoObjective"></select></div>
+            <div class="field"><label>الموسيقى الخلفية</label>
+              <select id="autoMusic">
+                <option value="none">بدون موسيقى</option>
+                <option value="subtle" selected>هادئة (16% مع خفض تلقائي)</option>
+                <option value="cinematic">سينمائية (24%)</option>
+                <option value="energetic">حيوية (30%)</option>
+              </select>
             </div>
-            <div class="field"><label>Background Music Level</label>
-              <select id="autoMusic"><option value="none">None</option><option value="subtle" selected>Subtle (18% + Ducking)</option><option value="cinematic">Cinematic (26%)</option><option value="energetic">Energetic (32%)</option></select>
-            </div>
-            <label class="check-row"><input type="checkbox" id="autoRemoveSilence" checked /> Smart silence &amp; pause removal</label>
-            <label class="check-row"><input type="checkbox" id="autoBroll" checked /> Insert uploaded B-Roll overlays</label>
-            <label class="check-row"><input type="checkbox" id="autoCaptions" checked /> Generate editable caption cue</label>
-            <div style="display:flex;gap:8px;margin-top:12px">
-              <button id="btnGeneratePlan" class="btn btn-primary" style="flex:1;justify-content:center">Generate AI Editing Plan</button>
-              <button id="btnApplyPlan" class="btn btn-accent" style="flex:1;justify-content:center">Apply to Timeline →</button>
+            <label class="check-row"><input type="checkbox" id="autoRemoveSilence" checked /> حذف فترات الصمت غير الضرورية</label>
+            <label class="check-row"><input type="checkbox" id="autoBroll" checked /> توزيع صور B-Roll المرفوعة تلقائيًا</label>
+            <label class="check-row"><input type="checkbox" id="autoSfx" checked /> إضافة مؤثرات صوتية (Whoosh / Hit / Pop)</label>
+            <label class="check-row"><input type="checkbox" id="autoCaptions" checked /> إضافة سطر ترجمة افتتاحي قابل للتعديل</label>
+            <label class="check-row"><input type="checkbox" id="autoLetterbox" /> تفعيل الأشرطة السينمائية (Letterbox)</label>
+            <div style="display:flex;gap:8px;margin-top:14px">
+              <button id="btnGeneratePlan" class="btn btn-primary" style="flex:1">1. إنشاء خطة المونتاج</button>
+              <button id="btnApplyPlan" class="btn" style="flex:1">2. تطبيق على التايملاين ←</button>
             </div>
           </div>
           <div class="card">
-            <h3>Structured EditingPlan Preview (JSON)</h3>
-            <pre id="autoPlanOut" style="background:var(--bg-0);border:1px solid var(--border);border-radius:8px;padding:12px;max-height:390px;overflow:auto;font-family:var(--mono);font-size:11px;color:#c7d2fe;white-space:pre-wrap"></pre>
+            <h3>معاينة الخطة التقنية (JSON)</h3>
+            <pre id="autoPlanOut" class="plan-pre"></pre>
           </div>
         </div>
       </section>
 
-      <!-- 4. Professional Video Editor -->
+      <!-- 4. Pro Editor -->
       <section id="page-editor" class="page page-editor">
         <div class="editor-top">
-          <!-- Left: Media Bin -->
           <div class="panel panel-left">
-            <div class="panel-head">
-              <span>Media Bin</span>
-              <button id="btnEditorImport" class="btn btn-sm">+ Import</button>
-            </div>
-            <div class="panel-body">
-              <div id="editorMediaList" style="display:flex;flex-direction:column;gap:8px"></div>
-            </div>
+            <div class="panel-head"><span>الوسائط</span><button id="btnEditorImport" class="btn btn-sm">+ رفع</button></div>
+            <div class="panel-body"><div id="editorMediaList" style="display:flex;flex-direction:column;gap:8px"></div></div>
           </div>
 
-          <!-- Center: Real-time Preview -->
           <div class="preview-stage">
             <div class="preview-viewport">
               <div id="previewFrame" class="preview-frame" style="aspect-ratio:16/9;width:100%">
+                <div class="cinema-bar-top"></div>
                 <video id="previewVideo" playsinline style="display:none"></video>
-                <img id="previewImg" style="display:none" alt="Preview" />
-                <div id="previewEmpty" class="preview-empty">Import media to begin editing</div>
+                <div id="previewEmpty" class="preview-empty">ارفع فيديو للبدء</div>
                 <div id="previewCaption" class="preview-caption" style="display:none"></div>
+                <div class="cinema-bar-bottom"></div>
               </div>
             </div>
             <div class="transport">
               <div class="timecode" id="timecodeDisplay">00:00.00 / 00:05.00</div>
               <div style="display:flex;gap:6px">
-                <button id="btnStepBack" class="btn btn-sm">⏮ -0.1s</button>
-                <button id="btnPlayToggle" class="btn btn-primary btn-sm">▶ Play</button>
-                <button id="btnStepFwd" class="btn btn-sm">+0.1s ⏭</button>
+                <button id="btnStepBack" class="btn btn-sm">-0.1ث</button>
+                <button id="btnPlayToggle" class="btn btn-primary btn-sm">تشغيل</button>
+                <button id="btnStepFwd" class="btn btn-sm">+0.1ث</button>
+                <button id="btnCompare" class="btn btn-sm btn-ghost" title="اضغط مع الاستمرار لرؤية الفيديو الأصلي بدون ألوان">قبل التعديل</button>
               </div>
-              <div style="font-size:11px;color:var(--text-2)">Space = Play/Pause</div>
             </div>
           </div>
 
-          <!-- Right: Inspector & AI Assistant -->
           <div class="panel panel-right">
             <div class="tabs">
-              <button class="tab-btn active" data-rtab="inspector">Inspector</button>
-              <button class="tab-btn" data-rtab="assistant">AI Assistant</button>
+              <button class="tab-btn active" data-rtab="inspector">الخصائص</button>
+              <button class="tab-btn" data-rtab="assistant">المساعد الذكي</button>
             </div>
             <div class="panel-body" id="rightPanelBody"></div>
           </div>
         </div>
 
-        <!-- Bottom: Multi-track Timeline -->
         <div class="timeline-wrap">
           <div class="timeline-toolbar">
-            <div class="tl-tools-group">
-              <button id="btnSplit" class="btn btn-sm">✂ Split at Playhead</button>
-              <button id="btnRippleDel" class="btn btn-sm btn-danger">⌫ Ripple Delete</button>
+            <div class="tl-group">
+              <button id="btnSplit" class="btn btn-sm">قص عند المؤشر</button>
+              <button id="btnRippleDel" class="btn btn-sm btn-danger">حذف ودمج الفراغ</button>
             </div>
-            <div class="tl-tools-group">
-              <span style="font-size:11px;color:var(--text-2)">Zoom</span>
+            <div class="tl-group">
+              <span style="font-size:11px;color:var(--text-2)">تكبير</span>
               <input id="tlZoom" type="range" min="20" max="140" value="56" style="width:120px" />
             </div>
           </div>
           <div class="timeline-body">
             <div class="track-headers" id="trackHeaders"></div>
-            <div class="timeline-scroll">
-              <div class="timeline-canvas" id="timelineCanvas"></div>
-            </div>
+            <div class="timeline-scroll"><div class="timeline-canvas" id="timelineCanvas"></div></div>
           </div>
         </div>
       </section>
 
-      <!-- 5. Captions & Titles -->
+      <!-- 5. Visual & Sound Effects -->
+      <section id="page-effects" class="page">
+        <div class="page-header">
+          <div>
+            <div class="page-title">الألوان والمؤثرات الصوتية</div>
+            <div class="page-sub">فلاتر ألوان فورية ومؤثرات صوتية مدمجة (Web Audio) يمكنك سماعها وإضافتها فورًا للتايملاين دون تحميل أي ملفات خارجية.</div>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>درجات الألوان الجاهزة (Color Grading)</h3>
+            <p style="margin-bottom:12px">اضغط أي درجة لتطبيقها فورًا على مقاطع الفيديو الرئيسية، واستخدم زر «قبل التعديل» في المحرر للمقارنة.</p>
+            <div id="colorPresetGrid" class="preset-grid"></div>
+            <label class="check-row" style="margin-top:16px"><input type="checkbox" id="fxLetterbox" /> تفعيل أشرطة سينمائية (Letterbox 2.35:1)</label>
+          </div>
+          <div class="card">
+            <h3>مكتبة المؤثرات الصوتية المدمجة (SFX)</h3>
+            <p style="margin-bottom:12px">تُشغَّل تلقائيًا عند مرور مؤشر التشغيل فوقها على مسار SFX.</p>
+            <div id="sfxLibraryList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Captions -->
       <section id="page-captions" class="page">
         <div class="page-header">
           <div>
-            <div class="page-title">Captions &amp; Titles</div>
-            <div class="page-sub">Editable non-destructive captions with Arabic RTL support and SRT / WebVTT export.</div>
+            <div class="page-title">الترجمة والعناوين</div>
+            <div class="page-sub">يدعم اللغة العربية (RTL) بالكامل مع تصدير SRT وVTT.</div>
           </div>
           <div style="display:flex;gap:8px">
-            <button id="btnAddCaption" class="btn btn-primary">+ Add Caption Cue</button>
-            <button id="btnExportSrt" class="btn">Export SRT</button>
-            <button id="btnExportVtt" class="btn">Export VTT</button>
+            <button id="btnAddCaption" class="btn btn-primary">+ إضافة سطر ترجمة</button>
+            <button id="btnExportSrt" class="btn">تصدير SRT</button>
+            <button id="btnExportVtt" class="btn">تصدير VTT</button>
           </div>
         </div>
         <div class="card">
-          <table>
-            <thead><tr><th>Start</th><th>Duration</th><th>Text</th><th>Action</th></tr></thead>
+          <table class="cap-table">
+            <thead><tr><th>البداية</th><th>المدة</th><th>النص</th><th>إجراء</th></tr></thead>
             <tbody id="captionsTableBody"></tbody>
           </table>
         </div>
       </section>
 
-      <!-- 6. Audio Studio -->
-      <section id="page-audio" class="page">
-        <div class="page-header">
-          <div>
-            <div class="page-title">Audio Studio</div>
-            <div class="page-sub">Master mix balance, dialogue-priority music ducking, and loudness normalization.</div>
-          </div>
-        </div>
-        <div class="card" style="max-width:520px">
-          <div class="field"><label>Master Volume (0–1.5)</label><input id="audioMasterVol" type="number" step="0.05" min="0" max="1.5" value="1" /></div>
-          <label class="check-row"><input id="audioDuckEnabled" type="checkbox" checked /> Enable automatic music ducking during speech</label>
-          <div class="field"><label>Ducking Depth (dB)</label><input id="audioDuckDb" type="number" step="1" min="-30" max="0" value="-12" /></div>
-          <div class="field"><label>Target Normalization (LUFS)</label><input id="audioLufs" type="number" step="1" min="-24" max="-10" value="-16" /></div>
-          <button id="btnSaveAudio" class="btn btn-primary">Save Audio Mix</button>
-        </div>
-      </section>
-
-      <!-- 7. Effects & Color -->
-      <section id="page-effects" class="page">
-        <div class="page-header">
-          <div>
-            <div class="page-title">Effects &amp; Color Grading</div>
-            <div class="page-sub">Non-destructive clip-level color controls live inside the Pro Video Editor Inspector and export directly to FFmpeg.</div>
-          </div>
-          <button class="btn btn-primary" onclick="document.querySelector('[data-page=editor]').click()">Open Editor Inspector →</button>
-        </div>
-        <div class="grid-3">
-          <div class="card"><h3>Supported Color Controls</h3><p style="color:var(--text-1);line-height:1.6">Exposure, Brightness, Contrast, Saturation, Temperature, Tint, Highlights, Shadows (non-destructive).</p></div>
-          <div class="card"><h3>Transitions</h3><p style="color:var(--text-1);line-height:1.6">Hard Cut, Cross Dissolve, Fade to Black — applied per clip and editable at any time.</p></div>
-          <div class="card"><h3>LUT &amp; Advanced FX</h3><p style="color:var(--text-1);line-height:1.6">Schema includes <code>lutName</code> &amp; extensible <code>effects[]</code> stack for future WebGL / FFmpeg shader passes.</p></div>
-        </div>
-      </section>
-
-      <!-- 8. Export Center -->
+      <!-- 7. Export -->
       <section id="page-export" class="page">
         <div class="page-header">
           <div>
-            <div class="page-title">Export Center</div>
-            <div class="page-sub">Export the unified Project JSON anywhere, or render real H.264/AAC MP4 via the FastAPI FFmpeg backend.</div>
+            <div class="page-title">مركز التصدير</div>
+            <div class="page-sub">صدّر الفيديو مباشرة من المتصفح بصيغة WebM (يشمل الألوان والترجمة والأشرطة السينمائية) أو احفظ ملف المشروع JSON.</div>
           </div>
         </div>
         <div class="card" style="max-width:560px">
-          <div class="grid-3">
-            <div class="field"><label>Resolution</label><select id="expRes"><option>720p</option><option selected>1080p</option><option>1440p</option><option>4k</option></select></div>
-            <div class="field"><label>Aspect Ratio</label><select id="expAspect"><option>16:9</option><option>9:16</option><option>1:1</option><option>4:5</option></select></div>
-            <div class="field"><label>FPS</label><select id="expFps"><option>24</option><option>25</option><option selected>30</option><option>50</option><option>60</option></select></div>
+          <div class="field"><label>أبعاد الفيديو</label>
+            <select id="expAspect">
+              <option value="16:9">16:9 (يوتيوب عرضي)</option>
+              <option value="9:16">9:16 (شورتس / ريلز عمودي)</option>
+              <option value="1:1">1:1 (مربع)</option>
+            </select>
           </div>
-          <div style="font-size:12px;color:var(--text-1);margin-bottom:14px">Estimated MP4 size: <strong id="expEstSize">—</strong></div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <button id="btnRenderMp4" class="btn btn-accent">Render MP4 (FFmpeg Backend)</button>
-            <button id="btnExportJson" class="btn">Export Project JSON</button>
+          <label class="check-row"><input type="checkbox" id="expLetterbox" /> تضمين الأشرطة السينمائية عند التصدير</label>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+            <button id="btnExportWebM" class="btn btn-primary">تصدير فيديو مباشرة (WebM)</button>
+            <button id="btnExportJson" class="btn">حفظ المشروع (JSON)</button>
           </div>
-          <div id="exportLog" style="margin-top:14px;padding:10px;border-radius:8px;background:var(--bg-0);border:1px solid var(--border);font-size:12px;color:var(--text-1)">Ready to export.</div>
+          <div id="exportLog" style="margin-top:14px;padding:12px;border-radius:8px;background:var(--bg-0);border:1px solid var(--border);font-size:12.5px;color:var(--text-1)">جاهز للتصدير.</div>
         </div>
       </section>
 
-      <!-- 9. Settings & AI Providers -->
+      <!-- 8. Settings -->
       <section id="page-settings" class="page">
         <div class="page-header">
           <div>
-            <div class="page-title">Settings &amp; AI Providers</div>
-            <div class="page-sub">Free-first &amp; open-source-first architecture. Paid external LLM APIs are strictly optional and never stored in frontend code.</div>
+            <div class="page-title">الإعدادات والخادم المحلي (اختياري)</div>
+            <div class="page-sub">الأداة تعمل مباشرة في المتصفح بدون أي خادم أو مفاتيح مدفوعة. ربط خادم FastAPI المحلي اختياري فقط لتصدير MP4 عبر FFmpeg.</div>
           </div>
         </div>
-        <div class="card" style="max-width:600px">
-          <h3>Hybrid Processing Backend (Optional)</h3>
-          <div class="field"><label>FastAPI Backend URL</label><input id="backendUrlInput" type="url" placeholder="http://127.0.0.1:8000" /></div>
-          <button id="btnCheckBackend" class="btn btn-primary">Test Connection</button>
-          <div id="backendStatusBox" style="margin-top:12px;font-size:12px;color:var(--text-1);line-height:1.5"></div>
+        <div class="card" style="max-width:560px">
+          <div class="field"><label>رابط خادم FastAPI المحلي</label><input id="backendUrlInput" type="url" placeholder="http://127.0.0.1:8000" /></div>
+          <button id="btnCheckBackend" class="btn btn-primary">فحص الاتصال</button>
+          <div id="backendStatusBox" style="margin-top:12px;font-size:12.5px;color:var(--text-1)"></div>
         </div>
       </section>
     </main>
@@ -290,12 +335,13 @@
 
   <div id="toast" class="toast"></div>
 
-  <script src="js/01-schema.js"></script>
-  <script src="js/02-store.js"></script>
-  <script src="js/03-timeline-engine.js"></script>
-  <script src="js/04-director.js"></script>
-  <script src="js/05-media-engine.js"></script>
-  <script src="js/06-api-client.js"></script>
-  <script src="js/07-app.js"></script>
+  <script src="js/01-schema.js?v=2"></script>
+  <script src="js/02-store.js?v=2"></script>
+  <script src="js/03-timeline-engine.js?v=2"></script>
+  <script src="js/04-sfx-engine.js?v=2"></script>
+  <script src="js/05-director.js?v=2"></script>
+  <script src="js/06-media-engine.js?v=2"></script>
+  <script src="js/07-api-client.js?v=2"></script>
+  <script src="js/08-app.js?v=2"></script>
 </body>
 </html>
